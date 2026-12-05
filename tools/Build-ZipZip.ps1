@@ -34,4 +34,17 @@ New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
 Copy-Item -Path (Join-Path $buildRoot "bin\ZipZip.App\$($Configuration.ToLowerInvariant())_win-x64\*") -Destination $runDirectory -Recurse -Force
 Copy-Item -Path (Join-Path $buildRoot "bin\ZipZip.ShellExtension\$($Configuration.ToLowerInvariant())_win-x64\*") -Destination $runDirectory -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $SevenZipDirectory '7z.exe'),(Join-Path $SevenZipDirectory '7z.dll') -Destination $runDirectory -Force
+$sevenZipNotices = Join-Path $runDirectory 'ThirdParty\7-Zip'
+New-Item -ItemType Directory -Path $sevenZipNotices -Force | Out-Null
+foreach ($notice in @('License.txt', 'History.txt')) {
+    $noticeSource = Join-Path $SevenZipDirectory $notice
+    if (-not (Test-Path -LiteralPath $noticeSource)) { $noticeSource = Join-Path $SevenZipDirectory "ThirdParty\7-Zip\$notice" }
+    if (Test-Path -LiteralPath $noticeSource) {
+        Copy-Item -LiteralPath $noticeSource -Destination $sevenZipNotices -Force
+    }
+}
+$thirdPartyNotices = Join-Path $repo 'THIRD_PARTY_NOTICES.md'
+if (Test-Path -LiteralPath $thirdPartyNotices) {
+    Copy-Item -LiteralPath $thirdPartyNotices -Destination $runDirectory -Force
+}
 Write-Output "Verified development build: $(Join-Path $runDirectory 'ZipZip.App.exe')"
