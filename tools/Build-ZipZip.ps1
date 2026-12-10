@@ -43,8 +43,10 @@ foreach ($notice in @('License.txt', 'History.txt')) {
         Copy-Item -LiteralPath $noticeSource -Destination $sevenZipNotices -Force
     }
 }
-$thirdPartyNotices = Join-Path $repo 'THIRD_PARTY_NOTICES.md'
-if (Test-Path -LiteralPath $thirdPartyNotices) {
-    Copy-Item -LiteralPath $thirdPartyNotices -Destination $runDirectory -Force
+foreach ($doc in @('LICENSE', 'THIRD_PARTY_NOTICES.md')) {
+    $docPath = Join-Path $repo $doc
+    if (Test-Path -LiteralPath $docPath) {
+        Copy-Item -LiteralPath $docPath -Destination $runDirectory -Force
+    }
 }
 Write-Output "Verified development build: $(Join-Path $runDirectory 'ZipZip.App.exe')"

@@ -35,5 +35,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Build-ZipZip.ps1 -
 
 ## 라이선스 및 서드파티 고지
 
-- **ZipZip 소스 코드 라이선스:** 루트 `LICENSE` 파일은 메인테이너의 최종 라이선스 확정(MIT / Apache-2.0 / GPL-3.0 등) 후 추가될 예정입니다.
-- **서드파티 구성 요소:** ZipZip은 7-Zip (`7z.exe` / `7z.dll`)을 외부 프로세스로 호출하며 배포 패키지에 7-Zip의 `License.txt`와 `History.txt`를 포함합니다. 7-Zip의 LGPL-2.1 조항, 소스 코드 제공 경로, `7z.dll` 내 unRAR 제한 조항 및 NuGet 패키지 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요.
+- **ZipZip 소스 코드 라이선스:** [GNU General Public License v3.0 (GPL-3.0)](LICENSE)
+- **서드파티 구성 요소:** ZipZip은 7-Zip (`7z.exe` / `7z.dll`)을 외부 프로세스로 호출하며 배포 패키지에 `LICENSE`, `THIRD_PARTY_NOTICES.md`, 그리고 7-Zip의 `License.txt`와 `History.txt`를 함께 포함합니다. 7-Zip의 LGPL-2.1 조항, 소스 코드 제공 경로, `7z.dll` 내 unRAR 제한 조항 및 NuGet 패키지 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요.
