@@ -11,7 +11,7 @@
 #endif
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0-preview"
+  #define AppVersion "0.2.2-preview"
 #endif
 
 #ifndef OutputBaseFilename

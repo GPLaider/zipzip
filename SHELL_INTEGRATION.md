@@ -22,19 +22,19 @@
 PowerShell에서 실행:
 
 ```powershell
-& "C:\Users\A\Documents\codex\zipzip\scripts\Register-ZipZipShellIntegration.ps1"
+.\scripts\Register-ZipZipShellIntegration.ps1
 ```
 
-수동 등록이 필요하면:
+수동 등록이 필요하면 (저장소 루트 기준):
 
 ```powershell
-& "C:\Users\A\Documents\codex\zipzip\src\ZipZip.ShellExtension\bin\x64\Debug\net8.0-windows10.0.19041.0\ZipZip.ShellExtension.exe" register "C:\Users\A\Documents\codex\zipzip\src\ZipZip.App\bin\x64\Debug\net8.0-windows10.0.19041.0\ZipZip.App.exe"
+.\src\ZipZip.ShellExtension\bin\x64\Debug\net8.0-windows10.0.19041.0\ZipZip.ShellExtension.exe register ".\src\ZipZip.App\bin\x64\Debug\net8.0-windows10.0.19041.0\ZipZip.App.exe"
 ```
 
 ## 해제
 
 ```powershell
-& "C:\Users\A\Documents\codex\zipzip\scripts\Unregister-ZipZipShellIntegration.ps1"
+.\scripts\Unregister-ZipZipShellIntegration.ps1
 ```
 
 ## 확인 항목
